@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yogita 💖 Krish</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff4d6d, #ffb3c1);
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    .container {
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    h1 { font-size: 2.2rem; }
+    h2 { font-size: 1.4rem; margin-bottom: 10px; }
+    .meme-box {
+      background: rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 18px;
+      margin: 12px 0;
+      width: 92%;
+      max-width: 360px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      backdrop-filter: blur(6px);
+    }
+    .shayari {
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+    .emoji { font-size: 2rem; }
+    .btns { margin-top: 20px; display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+    button {
+      border: none;
+      padding: 14px 22px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .yes { background: #2ecc71; color: #fff; }
+    .no { background: #e74c3c; color: #fff; position: relative; }
+    button:hover { transform: scale(1.08); }
+    footer { margin-top: 25px; font-size: 0.9rem; opacity: 0.9; }
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-110vh); opacity: 0; }
+    }
+    img.preview {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-top: 10px;
+      border: 3px solid #fff;
+    }
+    .qr img { width: 140px; margin-top: 10px; border-radius: 12px; }
+  </style>
+</head>
+<body>
+
+  <!-- Background Music -->
+  <!-- Background Music (safe & optional) -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+  </audio>
+  <script>
+    // Autoplay fix for mobile browsers (starts after first touch)
+    document.addEventListener('click', () => {
+      const music = document.getElementById('bgMusic');
+      if (music.paused) music.play().catch(()=>{});
+    }, { once: true });
+  </script>
+
+  <div class="container">
+    <h1>Hey Yogita 💕</h1>
+    <h2>Ek Dil Se Sawaal by <strong>Krish Kumar</strong> 😎</h2>
+
+    <!-- Shayari -->
+    <div class="meme-box shayari">
+      🌹 "Tumhari ek muskurahat pe hum apna dil haar baithe,
+      <br>Ye pyaar hai ya jaadu, hum khud hi nahi jaan paaye." 🌹
+      <div class="emoji">🥹❤️</div>
+    </div>
+
+    <div class="meme-box shayari">
+      "Valentine ho ya na ho,
+      <br>Par agar tum saath ho Yogita,
+      <br>Toh har din Valentine jaisa ho." 💖
+      <div class="emoji">😍🌹</div>
+    </div>
+
+    <!-- Photo Upload -->
+    <div class="meme-box">
+      <div>📸 Upload Your Photo (Optional)</div>
+      <input type="file" accept="image/*" onchange="loadPhoto(event)">
+      <img id="preview" class="preview" style="display:none;" />
+    </div>
+
+    <!-- Proposal -->
+    <div class="meme-box">
+      <strong>So Yogita...</strong><br>
+      Will you be my Valentine? 💐
+      <div class="emoji">🌹💖🌹</div>
+    </div>
+
+    <div class="btns">
+      <button class="yes" onclick="yesClicked()">YES 💃💖</button>
+      <button class="no" onclick="noClicked()">NO 🙈</button>
+    </div>
+
+    <!-- QR Code -->
+    <div class="meme-box qr">
+      📲 Share this with Yogita<br>
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://example.com" alt="QR Code" />
+    </div>
+
+    <footer>
+      Made with ❤️ + Memes by Krish Kumar
+    </footer>
+  </div>
+
+  <script>
+    function yesClicked() {
+      document.body.innerHTML = `
+      <div style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(135deg,#ff758f,#ffb199);color:white;text-align:center;padding:20px;">
+        <h1>Yogita 💖 Krish</h1>
+        <h2>She said YES 🥹❤️</h2>
+        <p style="font-size:1.2rem;max-width:400px;">"Tumhara haan kehna meri zindagi ka sabse khoobsurat pal ban gaya. Ab har Valentine, har khushi, har sapna — sirf tumhare saath."</p>
+        <div style="display:flex;gap:15px;margin:20px 0;">
+          <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid white;" />
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid white;" />
+        </div>
+        <button onclick="window.open('https://wa.me/?text=Yogita%20I%20said%20YES%20to%20Krish%20Kumar%20💖','_blank')" style="padding:14px 24px;border:none;border-radius:30px;font-size:1rem;">Send Love on WhatsApp 💬</button>
+      </div>`;
+    }
+
+    function noClicked() {
+      const btn = document.querySelector('.no');
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 60);
+      btn.style.position = 'fixed';
+      btn.style.left = x + 'px';
+      btn.style.top = y + 'px';
+    }
+
+    function loadPhoto(event) {
+      const img = document.getElementById('preview');
+      img.src = URL.createObjectURL(event.target.files[0]);
+      img.style.display = 'block';
+    }
+
+    // Floating hearts
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }, 500);
+  </script>
+
+</body>
+</html>
